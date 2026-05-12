@@ -1,26 +1,117 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f5f5;
+    color: #000;
+}
+img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+section{
+    position: relative;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.hero{
+    height: 100vh;
+}
+.hero .img{
+    width: 50vh;
+    aspect-ratio: 1;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.footer {
+    height: 50vh;
+    align-items: flex-start;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.footer a{
+    font-size: 4vw;
+    color: #fff;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.main{
+    width: 100vw;
+    height: 150vh;
+    flex-direction: column;
+}
+.row{
+    position: relative;
+    width: 100vw;
+    margin: 1em 0;
+    display: flex;
+    justify-content: center;
+    gap: 2em;
+}
+.card{
+    position: relative;
+    width: 40%;
+    height: 360px;
+    border-radius: 0.75em;
+    overflow: hidden;
+    will-change: transform;
+}
+.main-content{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.logo{
+    width: 150px;
+    height: 150px;
+    border: 2px solid #fff;
+    border-radius: 100%;
+    overflow: hidden;
+    transform: scale(0);
+}
+.copy{
+    margin: 2em 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.line{
+    position: relative;
+    margin: 0.5em 0;
+    width: max-content;
+    height: 28px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%,0% 100%);
+}
+.line p{
+    position: relative;
+    font-size: 24px;
+    transform: translateY(30px);
+}
+button{
+    position: relative;
+    padding: 1em 2em;
+    font-size: 18px;
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 8em;
+    background: transparent;
+    outline: none;
+    transform: translateY(30px);
+    opacity: 0;
+}
+@media (max-width:900px) {
+    .card{
+        width: 50%;
+        height: 240px;
+    }
 }
